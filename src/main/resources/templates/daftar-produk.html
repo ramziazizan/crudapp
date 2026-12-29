@@ -1,23 +1,53 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head><title>Daftar Produk</title></head>
-
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Produk — AppTokoRamzi</title>
+    <link rel="stylesheet" th:href="@{/style.css}" />
+</head>
 <body>
-    <h1>Daftar Produk Hasil JDBC Ramzi Azizan</h1>
-    <a href="/produk/baru">+ Add Produk</a>
-    <table border="25">
-        <tr>
-            <th>Kode</th><th>Jenis</th><th>Nama</th><th>Aksi</th>
-        </tr>
-        <tr th:each="p : ${daftarProduk}">
-            <td th:text="${p.kdProduk}"></td>
-            <td th:text="${p.jnsProduk}"></td>
-            <td th:text="${p.nmProduk}"></td>
-            <td>
-                <a th:href="@{/produk/edit/{id}(id=${p.kdProduk})}">Edit</a>
-                <a th:href="@{/produk/hapus/{id}(id=${p.kdProduk})}">Delete</a>
-            </td>
-        </tr>
-    </table>
+    <main class="page-wrapper">
+        <div class="card">
+            <div class="header">
+                <div>
+                    <h1>Daftar Produk</h1>
+                    <p class="subtitle">Data Produk Hasil JDBC Ramzi Azizan</p>
+                </div>
+                <a th:href="@{/produk/baru}" class="btn btn-primary">+ Add Produk</a>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode</th>
+                            <th>Jenis</th>
+                            <th>Nama</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="p : ${daftarProduk}">
+                            <td><span class="badge-code" th:text="${p.kdProduk}"></span></td>
+                            <td th:text="${p.jnsProduk}"></td>
+                            <td th:text="${p.nmProduk}"></td>
+                            <td>
+                                <div class="actions">
+                                    <a th:href="@{/produk/edit/{id}(id=${p.kdProduk})}" class="btn btn-sm btn-edit">Edit</a>
+                                    <a th:href="@{/produk/hapus/{id}(id=${p.kdProduk})}"
+                                       class="btn btn-sm btn-delete"
+                                       onclick="return confirm('Yakin ingin menghapus produk ini?')">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(daftarProduk)}">
+                            <td colspan="4" class="empty-state">Belum ada data produk. Klik <strong>+ Add Produk</strong> untuk menambahkan.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
 </body>
 </html>
