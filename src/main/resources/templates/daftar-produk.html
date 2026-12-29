@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Daftar Produk</title></head>
+
+<body>
+    <h1>Daftar Produk Hasil JDBC Ramzi Azizan</h1>
+    <a href="/produk/baru">+ Add Produk</a>
+    <table border="25">
+        <tr>
+            <th>Kode</th><th>Jenis</th><th>Nama</th><th>Aksi</th>
+        </tr>
+        <tr th:each="p : ${daftarProduk}">
+            <td th:text="${p.kdProduk}"></td>
+            <td th:text="${p.jnsProduk}"></td>
+            <td th:text="${p.nmProduk}"></td>
+            <td>
+                <a th:href="@{/produk/edit/{id}(id=${p.kdProduk})}">Edit</a>
+                <a th:href="@{/produk/hapus/{id}(id=${p.kdProduk})}">Delete</a>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

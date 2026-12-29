@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Form Produk</title></head>
+
+<body>
+    <h1 th:text="${produk.kdProduk} ? 'Edit Produk' : 'Tambah Produk'"></h1>
+    <form th:action="${produk.kdProduk} ? @{/produk/update} : @{/produk/simpan}"
+          th:object="${produk}" method="post">
+        <input type="hidden" th:field="*{kdProduk}" />
+        <label>Jenis Produk:</label>
+        <input type="text" th:field="*{jnsProduk}" required /><br/>
+        <label>Nama Produk:</label>
+        <input type="text" th:field="*{nmProduk}" required /><br/>
+        <button type="submit">Save</button>
+        <a href="/produk">Undo</a>
+    </form>
+</body>
+</html>
